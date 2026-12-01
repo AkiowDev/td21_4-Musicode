@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musicode - TD21 - 4</title>
+    <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS v4 via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+    <style type="text/tailwindcss">
+        @theme {
+            --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Haut de page -->
+    <div class="overflow-hidden rounded-lg border border-dashed border-slate-300">
+        <header class="bg-linear-to-r from-sky-300 to-indigo-400 py-4 drop-shadow-sm">
+            <div class="mx-auto flex max-w-[1152px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4">
+                <a class="inline-flex items-center gap-3 text-[22.7px] leading-8 font-semibold tracking-[0.6px] text-slate-800" href="#">
+                    <img class="block size-10" src="../images/logo.svg" width="40" height="40" alt="">
+                    <span>Musicode</span>
+                 </a>
+                 <nav class="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Navigation principale">
+                    <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="#" aria-current="page">Catalogue</a>
+                    <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="#">Connexion</a>
+                    <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="#">Inscription</a>
+                </nav>
+            </div>
+        </header>
+    </div>
+
+    <!-- Inscription -->
+     <section class="flex flex-col gap-4" id="fields">
+        <div class="rounded-lg border border-dashed border-slate-300 p-6">
+            <div class="flex max-w-[446px] flex-col gap-5">
+                <div class="flex flex-col gap-2">
+                    <label for="demo-name" class="text-[13.6px] text-slate-700">Nom d’affichage</label>
+                    <input type="text" id="demo-name" value="Guillaume MARCEL"
+                           class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label for="demo-email" class="text-[13.6px] text-slate-700">Adresse e-mail (erreur)</label>
+                    <input type="email" id="demo-email" value="alice@" aria-invalid="true" aria-describedby="demo-email-error"
+                           class="h-[42px] w-full rounded-lg border border-rose-700 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                    <p id="demo-email-error" class="text-[12.5px] leading-4 text-rose-700">Adresse e-mail invalide.</p>
+                </div>
+
+                <div class="grid gap-5 sm:grid-cols-2">
+                    <div class="flex flex-col gap-2">
+                        <label for="demo-pw" class="text-[13.6px] text-slate-700">Nouveau mot de passe</label>
+                        <input type="password" id="demo-pw"
+                               class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                        <p class="-mt-1 text-xs text-slate-500">Laissez vide pour conserver l’actuel.</p>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label for="demo-pw2" class="text-[13.6px] text-slate-700">Confirmation</label>
+                        <input type="password" id="demo-pw2"
+                               class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label for="demo-album" class="text-[13.6px] font-medium text-slate-700">Album</label>
+                    <input type="text" id="demo-album" placeholder="Optionnel"
+                           class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 placeholder:text-gray-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pied de page -->
+    <section class="flex flex-col gap-4" id="footer">
+        <div class="overflow-hidden rounded-lg border border-dashed border-slate-300">
+            <footer class="border-t border-slate-200 bg-white px-4 pt-[21px] pb-5 text-center text-[13.7px] text-slate-500">
+                <p>© 2026 Musicode · IUT Laval - R3.01 Développement web 2026-2027.</p>
+            </footer>
+        </div>
+    </section>
+    
+</body>
+</html>
