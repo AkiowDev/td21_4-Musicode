@@ -28,7 +28,7 @@
                     <span>Musicode</span>
                  </a>
                  <nav class="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Navigation principale">
-                    <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="homeView.php" aria-current="page">Catalogue</a>
+                    <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="homeViewController.php" aria-current="page">Catalogue</a>
                     <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="loginView.php">Connexion</a>
                     <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="resgisterView.php">Inscription</a>
                 </nav>
@@ -43,7 +43,7 @@
                 <h1 class="text-[28px] leading-9 font-semibold text-slate-900">Catalogue des musiques</h1>
                 <p class="text-[15px] leading-6 text-slate-500">Découvrez les morceaux disponibles et ajoutez-les à votre bibliothèque.</p>
             </div>
-            <a href="#" class="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2 text-[13.8px] font-medium text-white shadow-sm hover:bg-sky-700">
+            <a href="../views/loginView.php" class="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2 text-[13.8px] font-medium text-white shadow-sm hover:bg-sky-700">
                 <span class="text-lg leading-[18px]" aria-hidden="true">＋</span> Nouvelle musique
             </a>
         </div>
@@ -52,38 +52,17 @@
     <!-- Liste musiques -->
         <div class="rounded-lg border border-dashed border-slate-300 p-6">
             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <?php foreach ($musiques as $musique): ?>
                 <article class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
-                    <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="#">Bohemian Rhapsody</a></h2>
-                    <p class="text-[13.6px] text-slate-500">Queen · Album : A Night at the Opera</p>
-                    <p class="pt-2 text-xs text-slate-400">Durée : 05''54''</p>
+                    <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="#"><?= htmlspecialchars((string) $musique['Nom_Mus'], ENT_QUOTES, 'UTF-8') ?></a></h2>
+                    <p class="text-[13.6px] text-slate-500"><?= htmlspecialchars((string) $musique['Auteur_Mus'], ENT_QUOTES, 'UTF-8') ?> · Album : <?= htmlspecialchars((string) $musique['Album_Mus'], ENT_QUOTES, 'UTF-8') ?></p>
+                    <p class="pt-2 text-xs text-slate-400">Durée : <?= htmlspecialchars((string) $musique['Duree_Mus'], ENT_QUOTES, 'UTF-8') ?></p>
                     <div class="mt-auto flex items-center justify-between gap-2 pt-3">
-                        <a href="#" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
+                        <a href="../views/loginView.php" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
                         <span class="text-xs text-slate-400">Connectez-vous pour ajouter</span>
                     </div>
                 </article>
-
-                <article class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
-                    <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="#">Imagine</a></h2>
-                    <p class="text-[13.6px] text-slate-500">John Lennon · Album : Imagine</p>
-                    <p class="pt-2 text-xs text-slate-400">Durée : 03''03''</p>
-                    <div class="mt-auto flex items-center justify-between gap-2 pt-3">
-                        <a href="#" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
-                        <form method="post" action="#">
-                            <input type="hidden" name="music_id" value="2">
-                            <button type="button" class="cursor-pointer rounded-lg border border-sky-200 bg-sky-100 px-3 py-1 text-[13.7px] leading-5 text-sky-700 hover:brightness-95">Ajouter</button>
-                        </form>
-                    </div>
-                </article>
-
-                <article class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
-                    <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="#">Stairway to Heaven</a></h2>
-                    <p class="text-[13.6px] text-slate-500">Led Zeppelin · Album : Led Zeppelin IV</p>
-                    <p class="pt-2 text-xs text-slate-400">Durée : 08''02''</p>
-                    <div class="mt-auto flex items-center justify-between gap-2 pt-3">
-                        <a href="#" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
-                        <span class="text-xs text-slate-400">Dans ma bibliothèque</span>
-                    </div>
-                </article>
+                <?php endforeach; ?>
             </div>
         </div>
 
