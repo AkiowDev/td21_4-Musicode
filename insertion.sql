@@ -1,4 +1,12 @@
-INSERT INTO musique (Id_Mus, Nom_Mus, Auteur_Mus, Duree_Mus, Album_Mus) VALUES
+INSERT INTO Utilisateur(Id_User, Nom_User, Prenom_User, Mail_User, MDP_User) VALUES
+    (1, 'Rousseau', 'Matheo', 'mathrouss@exemple.com', 'cemoi67');
+
+INSERT INTO Collection(Id_Col) VALUES
+    (1),
+    (2),
+    (3);
+
+INSERT INTO musique(Id_Mus, Nom_Mus, Auteur_Mus, Duree_Mus, Album_Mus) VALUES
     (1, "Blinding Lights", "The Weeknd", 200, "After Hours"),
     (2, "Shape of you", "Ed Sheeran", 233, "Divide"),
     (3, "Sweater Weather", "The Neighbourhood", 240, "I love you"),
@@ -9,3 +17,14 @@ INSERT INTO musique (Id_Mus, Nom_Mus, Auteur_Mus, Duree_Mus, Album_Mus) VALUES
     (8, "One dance", "Drake, Wizkid, Kyla", 174, "Views"),
     (9, "Perfect", "Ed Sheeran", 264, "Divide"),
     (10, "Stay", "The Kid LAROI, Justin Bieber", 141, "F*ck Love 3: Over You");
+
+INSERT INTO Contenu(Id_Col, Id_Mus) VALUES
+    (1, 1),
+    (1, 9),
+    (1, 5);
+
+INSERT INTO Notes(Id_User, Id_Mus, Note_Mus) VALUES
+    (1, 1, 4),
+    (1, 5, 5),
+    (1, 9, 4),
+    (1, 10, 1);
