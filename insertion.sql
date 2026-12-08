@@ -1,3 +1,5 @@
+USE musicode;
+
 INSERT INTO Utilisateur(Id_User, Nom_User, Prenom_User, Mail_User, MDP_User) VALUES
     (1, 'Rousseau', 'Matheo', 'mathrouss@exemple.com', 'cemoi67');
 
@@ -23,7 +25,7 @@ INSERT INTO Contenu(Id_Col, Id_Mus) VALUES
     (1, 9),
     (1, 5);
 
-INSERT INTO Notes(Id_User, Id_Mus, Note_Mus) VALUES
+INSERT INTO Note(Id_User, Id_Mus, Note_Mus) VALUES
     (1, 1, 4),
     (1, 5, 5),
     (1, 9, 4),
