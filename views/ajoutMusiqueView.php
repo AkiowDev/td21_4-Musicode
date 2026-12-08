@@ -41,7 +41,7 @@
         </div>
     
     <!-- Titre page + option-->
-        <a href="#" class="text-[13.6px] text-slate-500 hover:text-slate-800">← Retour au catalogue</a>
+        <a href="connectedHomeView.php" class="text-[13.6px] text-slate-500 hover:text-slate-800">← Retour au catalogue</a>
 
     <!-- Liste musiques -->
     <section class="flex flex-col gap-4" id="music-form">
