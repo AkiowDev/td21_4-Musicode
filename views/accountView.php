@@ -28,11 +28,11 @@
                         <span>Musicode</span>
                     </a>
                     <nav class="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Navigation principale">
-                        <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="#" aria-current="page">Catalogue</a>
-                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="#">Ajouter une musique</a>
-                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="#">Ma bibliothèque</a>
-                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="#">Mon compte</a>
-                        <form method="post" action="#">
+                        <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="connectedHomeView.php" aria-current="page">Catalogue</a>
+                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="ajoutMusiqueView.php">Ajouter une musique</a>
+                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="libraryView.php">Ma bibliothèque</a>
+                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="accountView.php">Mon compte</a>
+                        <form method="post" action="loginView.php">
                             <button type="button" class="cursor-pointer rounded-sm border border-slate-200 bg-white/60 px-3 py-1 text-[13.6px] leading-5 text-slate-800 shadow-sm hover:bg-white/85">Déconnexion</button>
                         </form>
                     </nav>

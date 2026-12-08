@@ -28,9 +28,9 @@
                     <span>Musicode</span>
                  </a>
                  <nav class="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Navigation principale">
-                    <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="#" aria-current="page">Catalogue</a>
-                    <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="#">Connexion</a>
-                    <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="#">Inscription</a>
+                    <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="homeView.php" aria-current="page">Catalogue</a>
+                    <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="loginView.php">Connexion</a>
+                    <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="resgisterView.php">Inscription</a>
                 </nav>
             </div>
         </header>
