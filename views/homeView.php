@@ -56,7 +56,7 @@
                 <article class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
                     <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="#"><?= htmlspecialchars((string) $musique['Nom_Mus'], ENT_QUOTES, 'UTF-8') ?></a></h2>
                     <p class="text-[13.6px] text-slate-500"><?= htmlspecialchars((string) $musique['Auteur_Mus'], ENT_QUOTES, 'UTF-8') ?> · Album : <?= htmlspecialchars((string) $musique['Album_Mus'], ENT_QUOTES, 'UTF-8') ?></p>
-                    <p class="pt-2 text-xs text-slate-400">Durée : <?= htmlspecialchars((string) $musique['Duree_Mus'], ENT_QUOTES, 'UTF-8') ?></p>
+                    <p class="pt-2 text-xs text-slate-400">Durée : <?= htmlspecialchars((string) convert_duree($musique['Duree_Mus']), ENT_QUOTES, 'UTF-8') ?></p>
                     <div class="mt-auto flex items-center justify-between gap-2 pt-3">
                         <a href="../views/loginView.php" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
                         <span class="text-xs text-slate-400">Connectez-vous pour ajouter</span>
