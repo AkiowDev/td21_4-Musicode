@@ -5,9 +5,9 @@ $projectRoot = dirname(__DIR__);
 Dotenv\Dotenv::createImmutable($projectRoot)->safeLoad();
 
 $host = $_ENV['DB_HOST'] ?? 'localhost';
-$dbname = $_ENV['DB_NAME'] ?? 'Musicode';
-$username = $_ENV['DB_USER'] ?? 'root';
-$password = $_ENV['DB_PASSWORD'] ?? '';
+$dbname = $_ENV['BDD_NAME'] ?? 'Musicode';
+$username = $_ENV['BDD_USER'] ?? 'root';
+$password = $_ENV['BDD_PASSWORD'] ?? '';
 
 try {
     $pdo = new PDO(
