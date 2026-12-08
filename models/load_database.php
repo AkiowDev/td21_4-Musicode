@@ -1,22 +1,27 @@
 <?php
-    $host = "localhost";
-    $dbname = "Musicode";
-    $username = "root";
-    $password = "";
+require_once dirname(__DIR__) . '/vendor/autoload.php';
 
-    try {
+$projectRoot = dirname(__DIR__);
+Dotenv\Dotenv::createImmutable($projectRoot)->safeLoad();
+
+$host = $_ENV['DB_HOST'] ?? 'localhost';
+$dbname = $_ENV['DB_NAME'] ?? 'Musicode';
+$username = $_ENV['DB_USER'] ?? 'root';
+$password = $_ENV['DB_PASSWORD'] ?? '';
+
+try {
     $pdo = new PDO(
-        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
+        "mysql:host={$host};dbname={$dbname};charset=utf8mb4",
         $username,
-        $password
+        $password,
+        [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
+        ]
     );
-
-    $pdo->setAttribute(
-        PDO::ATTR_ERRMODE,
-        PDO::ERRMODE_EXCEPTION
-    );
-
-} catch (PDOException $e) {
-    die("Erreur de connexion : " . $e->getMessage());
+} catch (PDOException $exception) {
+    error_log('Database connection failed: ' . $exception->getMessage());
+    http_response_code(500);
+    exit('Impossible de se connecter à la base de données.');
 }
-?>
