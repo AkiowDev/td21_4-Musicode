@@ -1,6 +1,14 @@
 <?php
 
 $routes = [
+    '' => __DIR__ . '/views/homeView.php',
+    'connexion' => __DIR__ . '/controllers/loginController.php',
+    'inscription' => __DIR__ . '/views/registerView.php',
+    'catalogue' => __DIR__ . '/views/connectedHomeView.php',
+    'compte' => __DIR__ . '/views/accountView.php',
+    'ajouter-musique' => __DIR__ . '/views/ajoutMusiqueView.php',
+    'bibliotheque' => __DIR__ . '/views/libraryView.php',
+    'musique' => __DIR__ . '/views/musicIDView.php',
     'views/homeView.php' => __DIR__ . '/views/homeView.php',
     'views/accountView.php' => __DIR__ . '/views/accountView.php',
     'views/ajoutMusiqueView.php' => __DIR__ . '/views/ajoutMusiqueView.php',
@@ -12,10 +20,11 @@ $routes = [
     'controllers/loginController.php' => __DIR__ . '/controllers/loginController.php',
 ];
 
+$scriptDirectory = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php'));
+$projectDirectory = rtrim($scriptDirectory, '/');
+$appBaseUrl = ($projectDirectory === '' ? '' : $projectDirectory) . '/';
+
 $route = $_GET['route'] ?? '';
-if ($route === '') {
-    $route = 'views/homeView.php';
-}
 
 if (!is_string($route) || !isset($routes[$route])) {
     http_response_code(404);
