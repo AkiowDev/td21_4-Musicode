@@ -1,7 +1,8 @@
 {
     "require": {
         "vlucas/phpdotenv": "^5.8",
-        "phpauth/phpauth": "^1.0"
+        "phpauth/phpauth": "^1.6.1",
+        "phpmailer/phpmailer": "^6.12"
     },
     "config": {
         "policy": {
