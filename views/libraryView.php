@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Musicode - TD21 - 4</title>
-    <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+    <base href="<?= htmlspecialchars($appBaseUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -23,16 +24,16 @@
     <div class="overflow-hidden rounded-lg border border-dashed border-slate-300">
             <header class="bg-linear-to-r from-sky-300 to-indigo-400 py-4 drop-shadow-sm">
                 <div class="mx-auto flex max-w-[1152px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4">
-                    <a class="inline-flex items-center gap-3 text-[22.7px] leading-8 font-semibold tracking-[0.6px] text-slate-800" href="#">
-                        <img class="block size-10" src="../public/assets/logo.svg" width="40" height="40" alt="">
+                    <a class="inline-flex items-center gap-3 text-[22.7px] leading-8 font-semibold tracking-[0.6px] text-slate-800" href="catalogue">
+                        <img class="block size-10" src="images/logo.svg" width="40" height="40" alt="">
                         <span>Musicode</span>
                     </a>
                     <nav class="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Navigation principale">
-                        <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="connectedHomeView.php" aria-current="page">Catalogue</a>
-                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="ajoutMusiqueView.php">Ajouter une musique</a>
-                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="libraryView.php">Ma bibliothèque</a>
-                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="accountView.php">Mon compte</a>
-                        <form method="post" action="loginView.php">
+                        <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="catalogue">Catalogue</a>
+                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="ajouter-musique">Ajouter une musique</a>
+                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="bibliotheque" aria-current="page">Ma bibliothèque</a>
+                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="compte">Mon compte</a>
+                        <form method="post" action="connexion">
                             <button type="button" class="cursor-pointer rounded-sm border border-slate-200 bg-white/60 px-3 py-1 text-[13.6px] leading-5 text-slate-800 shadow-sm hover:bg-white/85">Déconnexion</button>
                         </form>
                     </nav>
