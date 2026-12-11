@@ -12,3 +12,4 @@ Matheo Rousseau - Adrian Soska - Anouar Zouine
 La connexion utilise PHPAuth via la vue `auth_users`, qui adapte la table
 `Utilisateur`. Les valeurs de `MDP_User` doivent être des hachages compatibles
 avec `password_hash()` (par exemple bcrypt), et non des mots de passe en clair.
+Sinon PHPAuth rejette l'essai de connexion.
