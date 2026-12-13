@@ -34,10 +34,15 @@ jobs:
         if: hashFiles('composer.json') != ''
         run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
 
-      - name: Préparer la clé PHPAuth
-        run: printf 'PHP_AUTH_SITE_KEY=%s\n' "$PHP_AUTH_SITE_KEY" > .env
+      - name: Préparer la clé PHPAuth du serveur
         env:
           PHP_AUTH_SITE_KEY: ${{ secrets.PHP_AUTH_SITE_KEY }}
+        run: |
+          if ! [[ "$PHP_AUTH_SITE_KEY" =~ ^[a-fA-F0-9]{64}$ ]]; then
+            echo "::error::Le secret PHP_AUTH_SITE_KEY est absent ou ne contient pas 64 caractères hexadécimaux."
+            exit 1
+          fi
+          printf 'PHP_AUTH_SITE_KEY=%s\n' "$PHP_AUTH_SITE_KEY" > phpauth.env
 
       - name: Envoyer le site par FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
