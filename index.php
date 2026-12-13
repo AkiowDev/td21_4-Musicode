@@ -3,7 +3,7 @@
 $routes = [
     '' => __DIR__ . '/views/homeView.php',
     'connexion' => __DIR__ . '/controllers/loginController.php',
-    'inscription' => __DIR__ . '/views/registerView.php',
+    'inscription' => __DIR__ . '/controllers/registerController.php',
     'catalogue' => __DIR__ . '/views/connectedHomeView.php',
     'compte' => __DIR__ . '/views/accountView.php',
     'ajouter-musique' => __DIR__ . '/views/ajoutMusiqueView.php',
@@ -16,7 +16,7 @@ $routes = [
     'views/libraryView.php' => __DIR__ . '/views/libraryView.php',
     'views/loginView.php' => __DIR__ . '/controllers/loginController.php',
     'views/musicIDView.php' => __DIR__ . '/views/musicIDView.php',
-    'views/registerView.php' => __DIR__ . '/views/registerView.php',
+    'views/registerView.php' => __DIR__ . '/controllers/registerController.php',
     'controllers/loginController.php' => __DIR__ . '/controllers/loginController.php',
 ];
 
