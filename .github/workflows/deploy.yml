@@ -34,6 +34,11 @@ jobs:
         if: hashFiles('composer.json') != ''
         run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
 
+      - name: Préparer la clé PHPAuth
+        run: printf 'PHP_AUTH_SITE_KEY=%s\n' "$PHP_AUTH_SITE_KEY" > .env
+        env:
+          PHP_AUTH_SITE_KEY: ${{ secrets.PHP_AUTH_SITE_KEY }}
+
       - name: Envoyer le site par FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
