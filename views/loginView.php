@@ -49,6 +49,11 @@ if (!isset($_SESSION['login_csrf_token'])) {
                 <h1 class="text-[28.2px] leading-9 font-semibold text-slate-900">Connexion</h1>
                 <form method="post" action="connexion" class="flex flex-col gap-5">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['login_csrf_token'] ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
+                    <?php if (is_string($successMessage) && $successMessage !== ''): ?>
+                        <p class="rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-[15px] leading-6 text-sky-900 drop-shadow-sm" role="status">
+                            <?= htmlspecialchars($successMessage, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
+                        </p>
+                    <?php endif; ?>
                     <?php if (isset($errorMessage) && $errorMessage !== null): ?>
                         <p class="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800" role="alert">
                             <?= htmlspecialchars($errorMessage, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>

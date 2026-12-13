@@ -35,6 +35,8 @@ if (empty($_SESSION['login_csrf_token'])) {
 }
 
 $errorMessage = null;
+$successMessage = $_SESSION['registration_success'] ?? null;
+unset($_SESSION['registration_success']);
 $email = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
