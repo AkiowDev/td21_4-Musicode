@@ -1,7 +1,8 @@
 USE musicode;
 
 INSERT INTO Utilisateur(Id_User, Nom_User, Prenom_User, Mail_User, MDP_User) VALUES
-    (1, 'Rousseau', 'Matheo', 'mathrouss@exemple.com', 'cemoi67');
+    (1, 'Rousseau', 'Matheo', 'mathrouss@exemple.com', '$2y$10$CpRgDu5EI0KvoSp4wyrxnu9PUgK7BGroiIWtad.WFS6LsTz6EUN8S'),
+    (2, 'Rousseau', 'Matheo', 'mathrouss.clone@exemple.com', '$2y$10$xSDxwJRSfrfNH4ZCjNcrp.qU.y.cFWo27cnEY22Ua1HQz2//GCzw2');
 
 INSERT INTO Collection(Id_Col) VALUES
     (1),
