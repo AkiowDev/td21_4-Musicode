@@ -3,6 +3,8 @@ require_once dirname(__DIR__) . '/vendor/autoload.php';
 
 $projectRoot = dirname(__DIR__);
 Dotenv\Dotenv::createImmutable($projectRoot)->safeLoad();
+// The deployment-generated file overrides only PHPAuth's key, not database settings.
+Dotenv\Dotenv::createMutable($projectRoot, 'phpauth.env')->safeLoad();
 
 $host = $_ENV['BDD_HOST'] ?? 'localhost';
 $dbname = $_ENV['BDD_NAME'] ?? 'Musicode';
