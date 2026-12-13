@@ -1,8 +1,10 @@
+
 <?php
 
 require_once __DIR__ . '/load_database.php';
 
-function load_savedMusics($pdo, $Id_User){
+function load_savedMusics(PDO $pdo, int $userId): array
+{
     $requete = $pdo->prepare(
         "SELECT
             Musique.Id_Mus,
@@ -10,26 +12,26 @@ function load_savedMusics($pdo, $Id_User){
             Musique.Auteur_Mus,
             Musique.Duree_Mus,
             Musique.Album_Mus,
-            Note.Id_User,
+            Note.Note_Mus AS Valeur_Note,
             Contenu.Id_Col
 
-        FROM Note
-
-        INNER JOIN Musique 
-            ON Musique.Id_Mus=Note.Id_Mus
-        INNER JOIN Contenu
-            ON Musique.Id_Mus= Contenu.Id_Mus
+        FROM Contenu
+        INNER JOIN Musique
+            ON Musique.Id_Mus = Contenu.Id_Mus
+        LEFT JOIN Note
+            ON Musique.Id_Mus = Note.Id_Mus
+            AND Note.Id_User = :connectedUser
             
-        WHERE Note.Id_User = :connectedUser
-        AND Contenu.Id_Col = :connectedUser
-            "
+        WHERE Contenu.Id_Col = :connectedCollection
+        "
     );
+
     $requete->execute([
-        'connectedUser' => $Id_User
+        'connectedUser' => $userId,
+        'connectedCollection' => $userId
     ]);
 
     return $requete->fetchAll(PDO::FETCH_ASSOC);
 }
 
-$musiquesSauves = load_savedMusics($pdo, $Id_User);
 ?>
