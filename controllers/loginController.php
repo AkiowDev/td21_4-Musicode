@@ -72,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['auth_hash'] = $result['hash'];
                 $_SESSION['user_id'] = (int) $auth->getSessionUID($result['hash']);
 
-                header('Location: ' . $appBaseUrl . 'catalogue', true, 303);
+                header('Location: ' . $appBaseUrl, true, 303);
                 exit;
             }
         }
