@@ -14,7 +14,9 @@ CREATE TABLE Utilisateur (
 
 CREATE TABLE Collection (
     Id_Col INT AUTO_INCREMENT,
-    PRIMARY KEY(Id_Col)
+    Id_User INT UNIQUE,
+    PRIMARY KEY(Id_Col),
+    FOREIGN KEY(Id_User) REFERENCES Utilisateur(Id_User)
 );
 
 CREATE TABLE Musique (

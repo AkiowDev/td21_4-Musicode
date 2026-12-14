@@ -8,6 +8,7 @@ session_set_cookie_params([
 session_start();
 
 require_once dirname(__DIR__) . '/models/catalogueModel.php';
+require_once dirname(__DIR__) . '/models/load_library.php';
 
 $siteKey = $_ENV['PHP_AUTH_SITE_KEY'] ?? '';
 if (strlen($siteKey) < 32) {
@@ -42,7 +43,29 @@ try {
         ) {
             http_response_code(400);
             $errorMessage = 'Le formulaire a expiré. Veuillez réessayer.';
-        } elseif (($_POST['action'] ?? '') !== 'logout') {
+        } elseif (($_POST['action'] ?? null) === 'add_music') {
+            $submittedMusicId = $_POST['music_id'] ?? null;
+            $musicId = is_string($submittedMusicId)
+                ? filter_var($submittedMusicId, FILTER_VALIDATE_INT)
+                : false;
+
+            if ($musicId === false || $musicId < 1) {
+                http_response_code(400);
+                $errorMessage = 'Morceau invalide.';
+            } else {
+                $added = addMusicToLibrary($pdo, (int) $_SESSION['user_id'], $musicId);
+                if ($added === null) {
+                    http_response_code(404);
+                    $errorMessage = 'Ce morceau est introuvable.';
+                } else {
+                    $_SESSION['library_success'] = $added
+                        ? 'Le morceau a été ajouté à votre bibliothèque.'
+                        : 'Ce morceau figure déjà dans votre bibliothèque.';
+                    header('Location: ' . $appBaseUrl . 'bibliotheque', true, 303);
+                    exit;
+                }
+            }
+        } elseif (($_POST['action'] ?? null) !== 'logout') {
             http_response_code(400);
             $errorMessage = 'Action non reconnue.';
         } else {
@@ -61,6 +84,8 @@ try {
                 $_SESSION['auth_hash'],
                 $_SESSION['user_id'],
                 $_SESSION['catalogue_csrf_token'],
+                $_SESSION['library_csrf_token'],
+                $_SESSION['account_csrf_token'],
                 $_SESSION['login_csrf_token']
             );
             session_regenerate_id(true);

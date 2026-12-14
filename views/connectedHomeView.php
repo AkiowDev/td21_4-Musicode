@@ -85,7 +85,12 @@
                             </p>
                             <div class="mt-auto flex items-center justify-between gap-2 pt-3">
                                 <a href="musique?id=<?= (int) $music['Id_Mus'] ?>" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
-                                <button type="button" data-music-id="<?= (int) $music['Id_Mus'] ?>" class="cursor-pointer rounded-lg border border-sky-200 bg-sky-100 px-3 py-1 text-[13.7px] leading-5 text-sky-700 hover:brightness-95">Ajouter</button>
+                                <form method="post" action="catalogue">
+                                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
+                                    <input type="hidden" name="action" value="add_music">
+                                    <input type="hidden" name="music_id" value="<?= (int) $music['Id_Mus'] ?>">
+                                    <button type="submit" class="cursor-pointer rounded-lg border border-sky-200 bg-sky-100 px-3 py-1 text-[13.7px] leading-5 text-sky-700 hover:brightness-95">Ajouter</button>
+                                </form>
                             </div>
                         </article>
                     <?php endforeach; ?>

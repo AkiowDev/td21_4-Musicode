@@ -1,12 +1,10 @@
 name: Déploiement FTPS
 
-# Déploie automatiquement à chaque push sur main (ou à la main depuis l'onglet Actions).
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
-# Un seul déploiement à la fois : un nouveau push annule le précédent.
 concurrency:
   group: deploy-production
   cancel-in-progress: true
@@ -52,10 +50,8 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           port: 21
-          # Tout le dépôt est publié à la racine du compte FTP, qui est la racine du site.
           local-dir: ./
           server-dir: ./
-          # Le .env est déjà sur le serveur : on ne l'envoie et ne l'écrase jamais.
           exclude: |
             **/.git*
             **/.git*/**
